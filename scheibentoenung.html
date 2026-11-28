@@ -22,9 +22,7 @@
 <meta name="geo.placename" content="Bad Lippspringe">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link href="https://fonts.bunny.net/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -446,6 +444,11 @@
           <label class="form-label" for="nachricht">Nachricht</label>
           <textarea class="form-textarea" id="nachricht" name="nachricht" placeholder="Ihre Frage oder weitere Informationen..."></textarea>
         </div>
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="form-field" style="flex-direction:row;display:flex;gap:.6rem;align-items:flex-start">
+          <input type="checkbox" id="st-dsgvo" name="dsgvo" required style="margin-top:.2rem;width:auto;flex-shrink:0;accent-color:#c0392b">
+          <label for="st-dsgvo" style="font-size:.8rem;color:var(--text-mid);font-weight:400;text-transform:none;letter-spacing:0;cursor:pointer">Ich habe die <a href="datenschutz.html" style="color:var(--accent);text-decoration:underline">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu (Versand über Web3Forms, USA). *</label>
+        </div>
         <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;padding:.9rem">
           Anfrage absenden
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -572,6 +575,11 @@ document.getElementById('st-contact-form').addEventListener('submit', function(e
     alert('Bitte füllen Sie Name und E-Mail aus.');
     return;
   }
+  if (!document.getElementById('st-dsgvo').checked) {
+    e.preventDefault();
+    alert('Bitte bestätigen Sie die Datenschutzerklärung.');
+    return;
+  }
   const btn = this.querySelector('button[type=submit]');
   btn.disabled = true;
   btn.textContent = 'Wird gesendet …';
@@ -585,7 +593,7 @@ if (window.location.search.includes('success=1')) {
 </script>
 <!-- ── COOKIE BANNER ── -->
 <div id="cookie-banner" role="dialog" aria-label="Cookie-Hinweis">
-  <p>Diese Website verwendet ausschließlich technisch notwendige Cookies. Externe Dienste (Bunny Fonts, FormSubmit) werden gemäß unserer Datenschutzerklärung genutzt. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Diese Website verwendet nur technisch notwendige Speicherung. Google Maps wird erst nach Ihrem Klick geladen, Kontaktanfragen werden über Web3Forms übermittelt. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   <div class="cookie-btn-row">
     <button class="cookie-accept" id="cookie-accept">Verstanden</button>
     <button class="cookie-decline" id="cookie-decline">Schließen</button>

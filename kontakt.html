@@ -20,9 +20,7 @@
 <meta name="twitter:image" content="https://www.autoglas-lenz.de/og-image.jpg">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link href="https://fonts.bunny.net/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -243,6 +241,11 @@
   background: var(--bg2);
 }
 .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+.map-consent { width:100%; height:100%; min-height:260px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:var(--bg2); box-sizing:border-box; }
+.map-consent p { font-size:.85rem; line-height:1.55; max-width:380px; margin:0; color:var(--text-mid, #444); }
+.map-consent a { color:inherit; text-decoration:underline; }
+.map-consent-btn { cursor:pointer; border:0; background:var(--accent); color:#fff; padding:11px 24px; border-radius:6px; font:inherit; font-size:.9rem; font-weight:600; }
+.map-consent-btn:hover { background:var(--accent-hover); }
 .map-placeholder {
   width: 100%; height: 100%;
   display: flex; flex-direction: column;
@@ -400,6 +403,7 @@
 
           <div id="contact-form-inner">
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
               <input type="hidden" name="access_key" value="b0bef984-f4c2-4099-b97a-8a9c470d6dad">
               <input type="hidden" name="subject" value="Neue Anfrage – autoglas-lenz.de">
               <input type="hidden" name="redirect" value="https://www.autoglas-lenz.de/kontakt.html?success=1">
@@ -438,7 +442,7 @@
               </div>
               <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.8rem">
                 <input type="checkbox" id="f-dsgvo" name="dsgvo" required style="margin-top:.2rem;width:auto;flex-shrink:0;accent-color:#c0392b">
-                <label for="f-dsgvo" style="font-size:.8rem;color:var(--text-mid);font-weight:400;text-transform:none;letter-spacing:0;cursor:pointer">Ich habe die <a href="datenschutz.html" style="color:var(--accent);text-decoration:none">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. <span style="color:var(--accent)">*</span></label>
+                <label for="f-dsgvo" style="font-size:.8rem;color:var(--text-mid);font-weight:400;text-transform:none;letter-spacing:0;cursor:pointer">Ich habe die <a href="datenschutz.html" style="color:var(--accent);text-decoration:none">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu (Versand über Web3Forms, USA). <span style="color:var(--accent)">*</span></label>
               </div>
               <button type="submit" class="form-submit">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -512,12 +516,10 @@
 
         <!-- Map -->
         <div class="map-wrap">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2462.5!2d8.8265!3d51.7836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ba4e0000000001%3A0x0!2sDetmolder+Str.+48a%2C+33175+Bad+Lippspringe!5e0!3m2!1sde!2sde!4v1"
-            title="Standort Folientechnik Andreas Lenz – Detmolder Str. 48a, 33175 Bad Lippspringe"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+          <div class="map-consent" data-map-src="https://www.google.com/maps?q=Detmolder+Str.+48a,+33175+Bad+Lippspringe&amp;z=15&amp;hl=de&amp;output=embed">
+            <p>Hier kann eine Karte von Google Maps geladen werden. Dabei werden Daten (u.&nbsp;a. Ihre IP&#8209;Adresse) an Google übertragen, auch in die USA. Mehr dazu in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            <button type="button" class="map-consent-btn">Karte laden</button>
+          </div>
         </div>
 
         <a href="https://maps.google.com/?q=Detmolder+Str.+48a+33175+Bad+Lippspringe" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;justify-content:center;display:flex;align-items:center;gap:.5rem">
@@ -652,7 +654,7 @@ document.querySelectorAll('.hours-table td:first-child').forEach(td=>{
 </script>
 <!-- ── COOKIE BANNER ── -->
 <div id="cookie-banner" role="dialog" aria-label="Cookie-Hinweis">
-  <p>Diese Website verwendet ausschließlich technisch notwendige Cookies. Externe Dienste (Bunny Fonts, FormSubmit) werden gemäß unserer Datenschutzerklärung genutzt. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Diese Website verwendet nur technisch notwendige Speicherung. Google Maps wird erst nach Ihrem Klick geladen, Kontaktanfragen werden über Web3Forms übermittelt. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   <div class="cookie-btn-row">
     <button class="cookie-accept" id="cookie-accept">Verstanden</button>
     <button class="cookie-decline" id="cookie-decline">Schließen</button>
@@ -667,6 +669,21 @@ document.querySelectorAll('.hours-table td:first-child').forEach(td=>{
   document.getElementById("cookie-accept").addEventListener("click",close);
   document.getElementById("cookie-decline").addEventListener("click",close);
 })();
+</script>
+<!-- Google Maps: Klick zum Laden (DSGVO, kein Auto-Load) -->
+<script>
+document.querySelectorAll('.map-consent-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var box = btn.closest('.map-consent');
+    var ifr = document.createElement('iframe');
+    ifr.src = box.getAttribute('data-map-src');
+    ifr.title = 'Standort Folientechnik Andreas Lenz, Detmolder Str. 48a, 33175 Bad Lippspringe';
+    ifr.loading = 'lazy';
+    ifr.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+    ifr.setAttribute('allowfullscreen','');
+    box.replaceWith(ifr);
+  });
+});
 </script>
 </body>
 </html>
